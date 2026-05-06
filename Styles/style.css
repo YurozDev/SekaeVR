@@ -1,0 +1,107 @@
+:root{
+      --bg: #ffffff; --surface: #f8fafc; --surface-2: #eef2f7;
+      --text: #111318; --muted:#6b7280; --border: rgba(0,0,0,.12);
+
+      /* Laranja (claro) */
+      --accent: #FF6A00; --accent-2:#FFB000;
+      --accent-weak: rgba(255,106,0,.10); --accent-border: rgba(255,106,0,.35);
+      --shadow-accent: 0 0 24px rgba(255,106,0,.32);
+    }
+    .theme-dark{
+      --bg:#0b0d12; --surface:#111317; --surface-2:#171a20;
+      --text:#f3f4f6; --muted:#a1a1aa; --border: rgba(255,255,255,.14);
+
+      /* Laranja neon (escuro) */
+      --accent:#FF8F24; --accent-2:#FFC266;
+      --accent-weak: rgba(255,143,36,.12); --accent-border: rgba(255,143,36,.48);
+      --shadow-accent: 0 0 28px rgba(255,143,36,.42);
+    }
+
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text)}
+
+    /* Helpers */
+    .bg-surface{background:var(--surface)}
+    .bg-surface-2{background:var(--surface-2)}
+    .text-muted{color:var(--muted)}
+    .border-soft{border-color:var(--border)}
+    .accent-text{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      -webkit-background-clip:text;background-clip:text;color:transparent
+    }
+
+    /* Botões base */
+    .btn{padding:.75rem 1rem;border-radius:.75rem;font-weight:600;transition:all .25s}
+    .btn-accent{border:1px solid var(--accent-border);background:var(--accent-weak);color:var(--text)}
+    .btn-outline{border:1px solid var(--accent-border);background:transparent;color:var(--text)}
+
+    /* Hover laranja padrão (compartilhado) */
+    .hover-orange:hover{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;
+      box-shadow:0 0 18px var(--accent);transform:translateY(-1px) scale(1.02)
+    }
+    .btn-accent:hover,.btn-outline:hover{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;
+      box-shadow:0 0 18px var(--accent);transform:translateY(-1px) scale(1.02)
+    }
+
+    /* Outlook (azul suave normal; hover laranja) */
+    .btn-outlook{
+      border:1px solid rgba(15,108,189,.35);
+      background: rgba(15,108,189,.10);
+      color: var(--text);
+      padding:.75rem 1rem;border-radius:.75rem;font-weight:600;transition:all .25s ease;
+    }
+
+    /* WhatsApp (verde suave normal; hover laranja) */
+    .btn-whats{
+      border:1px solid rgba(37,211,102,.35);
+      background: rgba(37,211,102,.12);
+      color: var(--text);
+      padding:.75rem 1rem;border-radius:.75rem;font-weight:600;transition:all .25s ease;
+    }
+
+    /* Placeholders (sem imagens externas) */
+    .ph{
+      background:repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0 10px,rgba(0,0,0,.03) 10px 20px)
+    }
+    .theme-dark .ph{
+      background:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 10px,rgba(255,255,255,.05) 10px 20px)
+    }
+
+    /* Bolhas visíveis + 3D */
+    .bubbles{pointer-events:none;position:absolute;inset:0;overflow:hidden;perspective:1200px;z-index:-1}
+    .bubble{
+      position:absolute;border-radius:9999px;transform-style:preserve-3d;opacity:.36;will-change:transform,filter;
+      background:
+        radial-gradient(closest-side at 34% 34%, rgba(255,255,255,.50), transparent 60%),
+        radial-gradient(closest-side at 66% 66%, rgba(0,0,0,.12), transparent 72%),
+        radial-gradient(closest-side at 42% 42%, var(--accent), rgba(0,0,0,0) 70%),
+        radial-gradient(circle at 50% 50%, var(--accent), var(--accent-2));
+      box-shadow:0 30px 88px rgba(0,0,0,.22), 0 0 90px 22px rgba(255,106,0,.20);
+      filter:saturate(1.06)
+    }
+    .theme-dark .bubble{
+      opacity:.40;box-shadow:0 34px 98px rgba(0,0,0,.38),0 0 100px 26px rgba(255,143,36,.32);filter:saturate(1.1)
+    }
+    .bubble.small{width:240px;height:240px}
+    .bubble.med{width:440px;height:440px}
+    .bubble.big{width:640px;height:640px}
+    .bubble.b1{top:-90px;left:-90px}
+    .bubble.b2{top:42%;right:-140px}
+    .bubble.b3{bottom:-140px;left:18%}
+    .bubble.b4{top:8%;left:56%;opacity:.24}
+    .bubble.b5{bottom:8%;right:12%;opacity:.22}
+    .bubble.b6{top:10%;left:10%;opacity:.18}
+    .bubble{--px:0;--py:0;--pz:0;transform:translate3d(var(--px),var(--py),var(--pz)) rotateX(10deg) rotateY(-6deg)}
+
+    /* Tabela */
+    table{border-collapse:separate;border-spacing:0;width:100%}
+    th,td{border-bottom:1px solid var(--border)}
+    thead th{background:var(--surface-2)}
+    tfoot td{background:var(--surface-2)}
+
+    /* Footer */
+    footer{background:var(--surface); border-top:1px solid var(--border)}
+    footer a{transition: color .2s ease}
+    footer a:hover{color:transparent; background:linear-gradient(90deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text;}

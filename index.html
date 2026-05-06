@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="Styles/style.css">
+  <title>Sekae — Full Body VR</title>
+
+  <!-- Tailwind utilitário (para grid/spacing) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 backdrop-blur bg-surface/80 border-b border-soft">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#home" class="font-black tracking-wide text-xl">SEKAE</a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="#produtos" class="hover:accent-text">Produtos</a>
+        <a href="#sobre" class="hover:accent-text">Sobre</a>
+        <a href="#pedido" class="hover:accent-text">Pedido</a>
+        <a href="#contato" class="hover:accent-text">Contato</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="themeToggle" class="btn btn-outline">Alternar tema</button>
+        <a href="#pedido" id="orderCount" class="btn btn-accent">Pedido (0)</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative overflow-hidden">
+    <div class="bubbles">
+      <div class="bubble big  b1"></div>
+      <div class="bubble med  b2"></div>
+      <div class="bubble big  b3"></div>
+      <div class="bubble small b4"></div>
+      <div class="bubble small b6"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
+          Full Body para VR da <span class="accent-text">Sekae</span>
+        </h1>
+        <p class="text-muted mt-4">
+          Kits e acessórios de rastreamento corporal completo com precisão e conforto para sua experiência em realidade virtual.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#produtos" class="btn btn-accent">Explorar Produtos</a>
+          <a href="#pedido" class="btn btn-outline">Finalizar Pedido</a>
+        </div>
+      </div>
+      <div class="relative aspect-[4/3] rounded-3xl overflow-hidden border border-soft ph flex items-center justify-center">
+        <div class="text-center text-muted text-sm leading-relaxed px-4">
+          <strong>Imagem destaque (Hero)</strong><br>
+          Resol. recomendada: <span class="accent-text font-semibold">1200×900 px</span><br>
+          Formato: 4:3 • JPG/PNG/WebP
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produtos -->
+  <section id="produtos" class="py-12 md:py-16 border-t border-soft relative">
+    <div class="bubbles">
+      <div class="bubble med b5"></div>
+      <div class="bubble small b6"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-extrabold">Produtos</h2>
+          <p class="text-muted">Selecione e adicione ao pedido. Você pode remover itens depois.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <label for="ordenar" class="text-sm text-muted">Ordenar por:</label>
+          <select id="ordenar" class="bg-surface-2 border border-soft rounded-lg px-3 py-2 text-sm">
+            <option value="">Relevância</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="listaProdutos" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Pedido -->
+  <section id="pedido" class="py-12 md:py-16 border-t border-soft relative">
+    <div class="bubbles">
+      <div class="bubble med b2"></div>
+      <div class="bubble small b4"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-extrabold">Seu pedido</h2>
+      <p id="orderStatus" class="text-muted mt-2">Nenhum item no pedido.</p>
+
+      <div class="mt-6 overflow-hidden rounded-2xl border border-soft bg-surface">
+        <div class="overflow-x-auto">
+          <table class="text-sm">
+            <thead>
+              <tr class="text-left">
+                <th class="px-4 py-3">Produto</th>
+                <th class="px-4 py-3">Preço</th>
+                <th class="px-4 py-3">Qtd.</th>
+                <th class="px-4 py-3">Subtotal</th>
+                <th class="px-4 py-3 text-center">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="orderTableBody"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3" class="px-4 py-4 text-right font-bold">Total</td>
+                <td class="px-4 py-4 font-black text-lg" id="orderTotal">R$ 0,00</td>
+                <td class="px-4 py-4"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button id="btnGmail"   class="btn btn-accent">Enviar no Gmail</button>
+        <button id="btnOutlook" class="btn-outlook hover-orange">Enviar no Outlook Web</button>
+        <button id="btnWhats"   class="btn-whats hover-orange">Enviar no WhatsApp</button>
+        <button id="btnCopy"    class="btn btn-outline">Copiar resumo</button>
+      </div>
+
+      <p class="text-xs text-muted mt-3">
+        * O pedido é enviado por e‑mail e o pagamento é combinado pelo WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre" class="py-12 md:py-16 border-t border-soft relative">
+    <div class="bubbles"><div class="bubble big b3"></div></div>
+
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-extrabold">Sobre a Sekae</h2>
+        <p class="text-muted mt-3">
+          A Sekae desenvolve soluções Full Body para VR focadas em precisão, conforto e durabilidade.
+          Nossos kits atendem criadores, jogadores e estúdios que exigem rastreamento confiável.
+        </p>
+        <div class="mt-4 inline-flex items-center gap-2 text-sm border border-soft rounded-xl px-3 py-1.5"
+             style="background:var(--accent-weak)">
+          Tecnologia • Precisão • Conforto
+        </div>
+      </div>
+      <div class="relative aspect-[4/3] rounded-3xl overflow-hidden border border-soft ph flex items-center justify-center">
+        <div class="text-center text-muted text-sm leading-relaxed px-4">
+          <strong>Imagem seção “Sobre”</strong><br>
+          Resol. recomendada: <span class="accent-text font-semibold">1200×900 px</span><br>
+          Formato: 4:3 • JPG/PNG/WebP
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" class="py-12 md:py-16 border-t border-soft relative">
+    <div class="bubbles">
+      <div class="bubble small b1"></div>
+      <div class="bubble small b5"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-extrabold">Contato</h2>
+      <p class="text-muted mt-2">
+        Prefere escrever direto? Envie um e‑mail para <span class="accent-text font-semibold">pedidos@sekae.com</span>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="max-w-6xl mx-auto px-4 py-8 text-sm flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-muted">
+        © 2025 <span class="font-semibold" style="color:inherit">Sekae</span> — Todos os direitos reservados.
+      </div>
+      <nav class="flex items-center gap-4">
+        <a href="#home">Início</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#pedido">Pedido</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="scripts/script.js"></script>
+</body>
+</html>
